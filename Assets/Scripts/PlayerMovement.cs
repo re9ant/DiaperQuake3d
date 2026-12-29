@@ -24,12 +24,26 @@ public class PlayerMovement : MonoBehaviour
     private float verticalVelocity;
     private float pitch;
 
+    [SerializeField] private float knockbackForce = 8f;
+    [SerializeField] private float knockbackUpwardForce = 3f;
+    [SerializeField] private float knockbackDamping = 8f;
+    [SerializeField] private float confusionDuration = 2f;
+
+    private Vector3 knockbackVelocity;
+
+    private float confusionTimer;
+
+    private bool IsConfused => confusionTimer > 0f;
+
     private void Awake()
     {
         playerControls = new PlayerControls();
         controller = GetComponent<CharacterController>();
-        Cursor.lockState = CursorLockMode.Locked;
+
         initialCameraPosition = cam.localPosition;
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void OnEnable()
@@ -46,14 +60,28 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        HandleTimers();
         HandleLook();
         HandleMovement();
         HandleCameraShake();
     }
 
+    private void HandleTimers()
+    {
+        if (confusionTimer > 0f)
+        {
+            confusionTimer -= Time.deltaTime;
+        }
+    }
+
     private void HandleLook()
     {
         Vector2 mouseDelta = playerControls.Player.Look.ReadValue<Vector2>();
+
+        if (IsConfused)
+        {
+            mouseDelta *= -1f;
+        }
 
         float mouseX = mouseDelta.x * mouseSensitivity;
         float mouseY = mouseDelta.y * mouseSensitivity;
@@ -70,6 +98,11 @@ public class PlayerMovement : MonoBehaviour
     {
         moveInput = playerControls.Player.Move.ReadValue<Vector2>();
 
+        if (IsConfused)
+        {
+            moveInput *= -1f;
+        }
+
         Vector3 move = transform.right * moveInput.x
                      + transform.forward * moveInput.y;
 
@@ -82,14 +115,22 @@ public class PlayerMovement : MonoBehaviour
 
         verticalVelocity += gravity * Time.deltaTime;
 
+        knockbackVelocity = Vector3.MoveTowards(
+            knockbackVelocity,
+            Vector3.zero,
+            knockbackDamping * Time.deltaTime
+        );
+
         Vector3 finalVelocity = (move * moveSpeed)
-                              + (Vector3.up * verticalVelocity);
+                              + knockbackVelocity
+                              + Vector3.up * verticalVelocity;
+
         controller.Move(finalVelocity * Time.deltaTime);
     }
 
     private void HandleCameraShake()
     {
-        if (moveInput.magnitude > 0.1f && controller.isGrounded)
+        if (controller.isGrounded && moveInput.magnitude > 0.1f)
         {
             shakeTimer += Time.deltaTime * shakeSpeed;
 
@@ -104,6 +145,25 @@ public class PlayerMovement : MonoBehaviour
             shakeTimer = 0f;
             cam.localPosition = initialCameraPosition;
         }
+    }
+
+    public void TakeHit(Vector3 hitSourcePosition)
+    {
+        Vector3 knockbackDirection = transform.position - hitSourcePosition;
+
+        knockbackDirection.y = 0f;
+
+        if (knockbackDirection.sqrMagnitude < 0.001f)
+        {
+            knockbackDirection = -transform.forward;
+        }
+
+        knockbackDirection.Normalize();
+
+        knockbackVelocity = knockbackDirection * knockbackForce
+                          + Vector3.up * knockbackUpwardForce;
+
+        confusionTimer = confusionDuration;
     }
 
     private void OnJump(InputAction.CallbackContext context)
