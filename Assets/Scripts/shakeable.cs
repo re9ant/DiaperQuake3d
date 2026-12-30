@@ -1,22 +1,31 @@
+
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class Shakeable : MonoBehaviour
 {
-    [SerializeField] private Vector3 shakeAmount = new Vector3(0.1f, 0.1f, 0f);
+    [SerializeField] private Vector3 shakeAmount = new Vector3(0.1f, 0.1f, 0.1f);
+    [SerializeField] private float shakeSpeed = 15f;
+    [SerializeField] private float shakeForce = 10f;
 
-    private Vector3 originalPosition;
+    private Rigidbody rb;
+    private float shakeTimer;
 
-    private void Start()
+    private void Awake()
     {
-        originalPosition = transform.localPosition;
+        rb = GetComponent<Rigidbody>();
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        transform.localPosition = new Vector3(
-            originalPosition.x + Random.Range(-shakeAmount.x, shakeAmount.x),
-            originalPosition.y + Random.Range(-shakeAmount.y, shakeAmount.y),
-            originalPosition.z + Random.Range(-shakeAmount.z, shakeAmount.z)
+        shakeTimer += Time.fixedDeltaTime * shakeSpeed;
+
+        Vector3 shake = new Vector3(
+            Mathf.Sin(shakeTimer) * shakeAmount.x,
+            Mathf.Sin(shakeTimer * 2f) * shakeAmount.y,
+            Mathf.Cos(shakeTimer) * shakeAmount.z
         );
+
+        rb.AddForce(shake * shakeForce, ForceMode.Acceleration);
     }
 }
