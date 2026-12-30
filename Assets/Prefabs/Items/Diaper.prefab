@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2479371219231542436}
   - component: {fileID: 6002999355934560324}
   - component: {fileID: 296900618793818881}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Diaper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,8 +133,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shakeable
   shakeAmount: {x: 0.2, y: 0.3, z: 0.2}
-  shakeSpeed: 15
-  shakeForce: 10
 --- !u!64 &296900618793818881
 MeshCollider:
   m_ObjectHideFlags: 0

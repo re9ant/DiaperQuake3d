@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8216059462888840726}
   - component: {fileID: 1666403943228886378}
   - component: {fileID: 7556632048347375276}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Breakfast
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,8 +133,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shakeable
   shakeAmount: {x: 0.2, y: 0.3, z: 0.2}
-  shakeSpeed: 15
-  shakeForce: 10
 --- !u!64 &7556632048347375276
 MeshCollider:
   m_ObjectHideFlags: 0

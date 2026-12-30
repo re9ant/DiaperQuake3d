@@ -45,7 +45,6 @@ GameObject:
   - component: {fileID: -4084797492196602899}
   - component: {fileID: 5905047325349896782}
   - component: {fileID: 5711781784658193629}
-  - component: {fileID: 1380256280952863870}
   m_Layer: 0
   m_Name: Shelv
   m_TagString: Untagged
@@ -184,8 +183,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shakeable
   shakeAmount: {x: 0.1, y: 0.02, z: 0}
-  shakeSpeed: 15
-  shakeForce: 10
 --- !u!64 &5711781784658193629
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -208,33 +205,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1711144970180925305, guid: 4a45cd28afe7b2e47882903c5def6ad7, type: 3}
---- !u!54 &1380256280952863870
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 55457819887036813}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 0
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 118
-  m_CollisionDetection: 0
 --- !u!1 &81803448230218080
 GameObject:
   m_ObjectHideFlags: 0
